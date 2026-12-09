@@ -1,0 +1,10 @@
+policy,net_budgeted,net_unconstrained,budget_effect,budget_effect_se,n_seeds
+heuristic,48.2071,48.2071,0,0,20
+learned_direct_ridge,49.0674,49.0773,-0.00988364,0.00421916,20
+learned_gbm,49.5113,50.0519,-0.540609,0.0259313,20
+learned_ridge,49.3458,49.5615,-0.215694,0.0163804,20
+learned_ridge_no_pacing,49.3625,49.8238,-0.461306,0.0231154,20
+max_clicks,50.5611,50.7531,-0.191997,0.0156038,20
+max_gmv,48.015,48.015,0,0,20
+max_receipts,48.8982,51.1816,-2.28344,0.0414935,20
+organic_only,48.015,48.015,0,0,20

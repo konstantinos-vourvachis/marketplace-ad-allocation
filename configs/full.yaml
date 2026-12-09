@@ -1,0 +1,31 @@
+# Full benchmark configuration: the run behind results/ and the README.
+name: full
+world_file: configs/world.yaml
+seed: 20260101
+data:
+  opps_per_day: 12000
+  visitors_per_daily_opp: 4
+  train_days: 28          # days 0-27   (model fitting)
+  val_days: 7             # days 28-34  (hyper-parameters, guardrail lambda, budget duals)
+  test_days: 14           # days 35-48  (opened once, after tuning; holiday-season shift)
+guardrail:
+  max_relative_exit_increase: 0.10   # BUSINESS TARGET: exits may exceed organic-only by <= 10 %
+  margin_se: 1.0                     # require estimate + 1 clustered SE <= target on validation
+tuning:
+  lambda_grid: [0, 5, 10, 20, 35, 50, 75, 100, 150, 200, 300, 500, 800, 1500, 3000, 10000]
+  heuristic_min_depth_grid: [1, 2, 3, 4, 5, 6, 7, 8]
+  heuristic_rate_grid: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+sequential:
+  seeds: 20
+  seed_base: 1000
+  days: 7                 # evaluation traffic covers the first 7 test days
+  spend_lag_share: 0.015  # spend-report lag = 1.5 % of daily opportunities
+  n_jobs: 4
+sweeps:
+  partner_price_mult: [0.5, 0.75, 1.0, 1.25, 1.5]
+  service_margin_mult: [0.25, 0.5, 1.0, 1.5, 2.0]
+  budget_mult: [0.05, 0.1, 0.25, 0.5, 1.0]   # tightness stress test: scales every daily budget
+  seeds: 6
+failure:
+  train_days: [2, 4, 7, 14, 28]
+  seeds: 8

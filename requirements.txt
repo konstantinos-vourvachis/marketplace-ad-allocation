@@ -1,0 +1,10 @@
+# Pinned to the versions the benchmark and tests were run with (Python 3.13).
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.10.0
+duckdb==2.0.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+joblib==1.6.0
+pytest==9.1.1

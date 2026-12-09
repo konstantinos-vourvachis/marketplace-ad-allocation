@@ -1,0 +1,14 @@
+# Fast CI configuration: exercises every code path in about a minute. Numbers it produces are
+# NOT results; they are too small to say anything about policies.
+name: ci
+world_file: configs/world.yaml
+seed: 7
+data: {opps_per_day: 2500, visitors_per_daily_opp: 4, train_days: 12, val_days: 4, test_days: 5}
+guardrail: {max_relative_exit_increase: 0.10, margin_se: 1.0}
+tuning:
+  lambda_grid: [0, 10, 25, 50, 100, 200, 400, 800, 2000, 10000]
+  heuristic_min_depth_grid: [1, 3, 5, 7]
+  heuristic_rate_grid: [0.2, 0.5, 1.0]
+sequential: {seeds: 3, seed_base: 1000, days: 2, spend_lag_share: 0.015, n_jobs: 1}
+sweeps: {partner_price_mult: [0.5, 1.5], service_margin_mult: [0.5, 2.0], budget_mult: [0.1, 1.0], seeds: 2}
+failure: {train_days: [3, 12], seeds: 2}

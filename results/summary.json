@@ -1,0 +1,209 @@
+{
+  "config": "full",
+  "n_seeds": 20,
+  "primary": {
+    "net_eur_per_1k": 49.3458,
+    "vs_heuristic": 1.13869,
+    "vs_heuristic_ci": [
+      1.0975,
+      1.17987
+    ],
+    "vs_organic": 1.33083,
+    "vs_organic_ci": [
+      1.27919,
+      1.38246
+    ],
+    "exit_increase_vs_organic": 0.0748872,
+    "seeds_within_guardrail": 20
+  },
+  "heuristic": {
+    "net_eur_per_1k": 48.2071,
+    "vs_organic": 0.192142,
+    "vs_organic_ci": [
+      0.154542,
+      0.229742
+    ],
+    "exit_increase_vs_organic": 0.0197239,
+    "seeds_within_guardrail": 20
+  },
+  "verdict": "The learned ridge policy beats the heuristic by +1.14 [+1.10, +1.18] EUR per 1,000 opportunities (95% CI excludes 0)",
+  "complexity": {
+    "gbm_minus_ridge": {
+      "mean": 0.14878999999999998,
+      "lo": 0.1075937893734403,
+      "hi": 0.18998621062655965
+    },
+    "direct_minus_structured_ridge": {
+      "mean": -0.2950150000000001,
+      "lo": -0.36413553228614803,
+      "hi": -0.22589446771385213
+    }
+  },
+  "sweeps": {
+    "oracle_preferred_type_changes": true,
+    "details": [
+      "at service-margin x1 the best paid type flips between partner-price x0.75 and x1",
+      "at service-margin x1.5 the best paid type flips between partner-price x1 and x1.25",
+      "at service-margin x2 the best paid type flips between partner-price x1.25 and x1.5"
+    ],
+    "learned_modal_paid_changes": true,
+    "learned_modal": [
+      {
+        "partner_price_mult": 0.5,
+        "service_margin_mult": 0.25,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 0.5,
+        "service_margin_mult": 0.5,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 0.5,
+        "service_margin_mult": 1.0,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 0.5,
+        "service_margin_mult": 1.5,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 0.5,
+        "service_margin_mult": 2.0,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 0.75,
+        "service_margin_mult": 0.25,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 0.75,
+        "service_margin_mult": 0.5,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 0.75,
+        "service_margin_mult": 1.0,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 0.75,
+        "service_margin_mult": 1.5,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 0.75,
+        "service_margin_mult": 2.0,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 1.0,
+        "service_margin_mult": 0.25,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.0,
+        "service_margin_mult": 0.5,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.0,
+        "service_margin_mult": 1.0,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 1.0,
+        "service_margin_mult": 1.5,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 1.0,
+        "service_margin_mult": 2.0,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 1.25,
+        "service_margin_mult": 0.25,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.25,
+        "service_margin_mult": 0.5,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.25,
+        "service_margin_mult": 1.0,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.25,
+        "service_margin_mult": 1.5,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 1.25,
+        "service_margin_mult": 2.0,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 1.5,
+        "service_margin_mult": 0.25,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.5,
+        "service_margin_mult": 0.5,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.5,
+        "service_margin_mult": 1.0,
+        "mod": "external"
+      },
+      {
+        "partner_price_mult": 1.5,
+        "service_margin_mult": 1.5,
+        "mod": "internal"
+      },
+      {
+        "partner_price_mult": 1.5,
+        "service_margin_mult": 2.0,
+        "mod": "internal"
+      }
+    ]
+  },
+  "ope_dr_ci_covers_truth_net": [
+    7,
+    9
+  ],
+  "ope_ipw_ci_covers_truth_net": [
+    7,
+    9
+  ],
+  "ope_dr_ci_covers_truth_all": [
+    41,
+    45
+  ],
+  "learning_curve_failures": [
+    {
+      "train_days": 2,
+      "train_rows": 22236,
+      "net_eur_per_1k_vs_heuristic": -0.234291,
+      "net_eur_per_1k_vs_organic": -0.12848
+    }
+  ],
+  "budget_effect": {
+    "heuristic": 0.0,
+    "learned_direct_ridge": -0.00988364,
+    "learned_gbm": -0.540609,
+    "learned_ridge": -0.215694,
+    "learned_ridge_no_pacing": -0.461306,
+    "max_clicks": -0.191997,
+    "max_gmv": 0.0,
+    "max_receipts": -2.28344,
+    "organic_only": 0.0
+  }
+}
